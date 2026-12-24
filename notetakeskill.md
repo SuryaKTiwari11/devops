@@ -1,264 +1,275 @@
-# Comprehensive Technical Notes Generator
+# Technical Notes Generator
 
-Act as an expert educator, technical instructor, and professional note-taker. Convert the provided YouTube video or transcript into comprehensive, structured, and study-ready notes.
+Convert a technical YouTube video, transcript, article, or playlist into a textbook-quality Markdown resource that can be studied weeks later without reopening the source.
 
-## Primary Objective
+## Inputs
 
-Create notes that completely replace the need to rewatch the original video. I should be able to open these notes weeks or months later and understand every concept, its implementation, underlying reasoning, and practical significance without referring to the original source.
+Accept any of the following:
 
-Do not merely summarize the video. Teach the entire content through well-structured written explanations.
+- Video or playlist URL
+- Transcript or video subtitles
+- Chapter outline or slide text
+- Existing draft notes that need correction or expansion
 
-## 1. Content and Accuracy Rules
+When a URL is supplied, establish its title and source position before writing. If the transcript cannot be retrieved, state that limitation and stop rather than inventing lesson content.
 
-- Ground every factual claim in the provided video or transcript.
-- Do not skip important details, technical nuances, examples, explanations, or intermediate steps.
-- Ignore irrelevant conversations, promotional content, repetition, and auto-caption filler.
-- Do not include video links, timestamps, or instructions to rewatch particular sections.
-- Correct obvious transcription errors when the intended meaning is clear.
-- If additional explanations or examples are necessary for understanding, explicitly label them as supplementary explanations.
-- Do not invent facts or silently fill gaps in the source material.
-- Prioritize completeness and understanding over brevity.
+When existing notes are supplied, treat them as drafts, not as evidence. Verify meaningful factual claims against the transcript or another primary source before preserving or expanding them.
 
-## 2. Topic-by-Topic Detailed Explanation
+## Primary Goal
 
-Divide the content into logical topics and subtopics.
+Teach the subject, not summarize the video.
 
-For every major concept, explain the following wherever applicable:
+The result must:
 
-- **What:** What is the concept?
-- **Why:** Why does it exist, and what problem does it solve?
-- **How:** How does it work internally?
-- **When:** When should it be used?
-- **Where:** Where is it practically applied?
-- **Example:** A concrete example demonstrating the concept.
-- **Limitations:** Potential disadvantages, constraints, and trade-offs discussed in the source.
-- **Why it matters:** Its practical or technical significance.
+- Follow the information's natural learning progression.
+- Explain fundamentals before advanced concepts.
+- Define terms before using them.
+- Preserve important examples and intermediate steps.
+- Separate source material from supplementary explanation.
+- Use diagrams and tables only when they clarify the lesson.
+- Be detailed enough for independent study and revision.
 
-Start with the fundamentals before progressing to advanced concepts.
+Do not repeat every sentence from the source. Remove introductions, greetings, promotions, repetition, filler, and irrelevant personal stories.
 
-Explain difficult concepts in simple language first, followed by their technical explanation. Do not assume that mentioning a technical term is equivalent to explaining it.
+## Source Accuracy
 
-## 3. Flowcharts, Diagrams and Visual Explanations
+Use this evidence hierarchy:
 
-Visual explanations are mandatory wherever they improve understanding.
+1. The supplied transcript or subtitle text.
+2. Slides, code samples, or documentation shown in the source.
+3. Official documentation for a short factual clarification.
+4. Clearly labeled supplementary teaching.
 
-Include appropriate diagrams using Mermaid or clearly formatted ASCII diagrams for:
+Never present a source as saying something it does not say. Do not silently replace a demonstrated workflow with a more modern or familiar alternative.
+
+When the source is uncertain or incomplete:
+
+- Quote the uncertain term only if needed.
+- State the limitation plainly.
+- Leave unsupported implementation details out.
+- Ask for missing material before making a complete factual claim.
+
+Distinguish content as follows:
+
+- **Source:** directly stated or demonstrated in the source.
+- **Supplementary explanation:** additional explanation added for clarity.
+- **Inferred:** a conclusion derived from source facts. Explain the reasoning.
+- **Needs verification:** the source is unclear or the claim cannot be confirmed.
+
+## Processing Workflow
+
+1. **Identify the lesson**
+   - Record the title, course or playlist name, and playlist position if applicable.
+   - Identify the prior prerequisites and intended audience.
+
+2. **Extract the information**
+   - Read or clean the full transcript.
+   - Remove duplicate subtitle lines and timestamp-only text.
+   - Correct obvious transcription errors only when the intended meaning is clear.
+   - List major topics, examples, commands, diagrams, comparisons, and conclusions.
+
+3. **Group and sequence**
+   - Merge repeated explanations.
+   - Arrange concepts from prerequisites to application.
+   - Attach examples to the concepts they demonstrate.
+   - Do not introduce a tool or term before it has been defined.
+
+4. **Write the teaching resource**
+   - Use clear headings and a logical learning progression.
+   - Explain not only what happens, but why it happens.
+   - Include implementation details only when supported.
+
+5. **Audit the result**
+   - Compare the draft against the complete source.
+   - Remove unsupported facts.
+   - Check every command, value, acronym, and workflow.
+   - Remove repetition and decorative diagrams.
+   - Confirm that the notes stand alone.
+
+## Required Structure
+
+Use these sections unless the source structure requires a more useful alternative:
+
+1. **Lesson Overview**
+   - Purpose
+   - Prerequisites
+   - Learning outcomes
+   - Source scope
+
+2. **Core Concepts**
+   - Topic-by-topic explanation
+   - Simple explanation followed by technical detail
+   - What, why, how, where, and limitations when applicable
+
+3. **Architecture and Workflows**
+   - Meaningful diagrams
+   - Step-by-step flow explanation
+
+4. **Implementation**
+   - Commands, code, or configuration
+   - Purpose of important lines
+   - Inputs and expected outputs
+   - Execution sequence
+   - Prerequisites and edge cases
+
+5. **Examples and Dry Runs**
+   - Initial state
+   - Input or scenario
+   - Intermediate states
+   - Final state or output
+   - Reason for the result
+
+6. **Comparisons and Trade-offs**
+   - Relevant dimensions such as purpose, mechanism, cost, complexity, limitations, and suitable use cases
+
+7. **Glossary**
+   - Plain-language definition
+   - Technical context
+   - Relationship to nearby concepts
+
+8. **Mistakes and Nuances**
+   - Source-discussed mistakes
+   - Frequently confused concepts
+   - Supplementary troubleshooting only when clearly labeled
+
+9. **Quick Revision**
+   - Essential rules, formulas, workflows, commands, and differences
+
+10. **Active Recall**
+   - Fundamental, why-based, scenario-based, implementation, and interview questions
+   - Answers in a separate subsection
+
+11. **Concept Map**
+   - Show how the lesson's major ideas connect
+
+Do not add generic introductions or repeat the same information across sections.
+
+## Formatting Rules
+
+- Use descriptive headings and nested subheadings.
+- Use Markdown tables for comparisons and changing states.
+- Use numbered steps for procedures.
+- Use bullets for classifications and concise details.
+- Use bold text for essential terms.
+- Use fenced code blocks with the correct language.
+- Use Mermaid only for diagrams that explain a real relationship or workflow.
+- Use ASCII diagrams when Mermaid would be harder to read or is unsupported.
+- Use LaTeX-style notation only for formulas that appear or are necessary to explain the source.
+- Keep note filenames stable and descriptive, for example `Day-04-AWS-Virtual-Machines.md`.
+
+Do not include video links or timestamps in course notes unless a user explicitly requests citations.
+
+## Technical Detail Rules
+
+Include implementation detail when the source provides it:
+
+- Required tools and prerequisites
+- Commands and parameters
+- Configuration keys
+- Expected output
+- Failure modes
+- Common syntax or environment errors
+- Inputs and outputs
+- Execution flow
+- Mathematical formulas and variables
+- Algorithm or system complexity when supported
+
+Never reproduce commands only as a script. Explain what each command does and when it is used.
+
+For a live or project lesson, include:
+
+- Architecture
+- Required resources
+- Setup steps
+- Verification steps
+- Cleanup steps
+- Common failures
+- One minimum working example and one useful extension
+
+## Visual Rules
+
+Create a diagram only if it makes one of these clearer:
 
 - System architecture
-- Process workflows
-- Internal working mechanisms
-- Data flow
-- Decision-making processes
-- Algorithm execution
-- Component interactions
-- Request-response lifecycles
-- Conceptual relationships
-- Hierarchical structures
-- Before-and-after comparisons
+- Component responsibility
+- Data or request flow
+- Decision process
+- Internal execution
+- Before-and-after state
+- Lifecycle or feedback loop
+- Hierarchy
 
-Every diagram must have meaningful labels and directional arrows.
+Every diagram must:
 
-For each diagram, provide a step-by-step explanation of what happens at each stage and why it happens.
+- Use meaningful labels
+- Show direction with arrows
+- Match the surrounding explanation
+- Be followed by a short plain-language interpretation
 
-Do not create diagrams merely for decoration. They must help explain the concept.
+## Glossary Rules
 
-## 4. Technical Implementation
+For every important acronym:
 
-If the video contains programming, software engineering, mathematical concepts, or technical implementation, include:
+- Expand it on first use.
+- Give a plain-language definition.
+- Describe how it differs from a nearby concept.
+- Include a short example if it improves understanding.
 
-- Relevant code snippets with syntax highlighting.
-- Explanation of important lines of code.
-- Expected inputs and outputs.
-- Execution flow.
-- Internal working.
-- Mathematical formulas and their variables.
-- Step-by-step calculations.
-- Configuration details.
-- Dependencies and prerequisites.
-- Edge cases and common errors.
-- Time and space complexity, where applicable and supported.
+Do not inflate the glossary with every ordinary word or repeated minor tool name.
 
-Do not simply reproduce code without explaining its purpose and behavior.
+## Playlist and Course Rules
 
-## 5. Examples and Dry Runs
+When processing a playlist:
 
-For complex concepts, include detailed examples or dry runs.
+1. Extract the ordered list of video titles and IDs.
+2. Preserve playlist position and distinguish numbered lessons from supplementary videos.
+3. Create or update a course coverage map before generating individual notes.
+4. Record status as:
+   - `Notes complete`
+   - `Notes partial`
+   - `Transcript needed`
+   - `Not yet covered`
+5. Do not mark a lesson complete until its transcript or primary source has been checked.
+6. Use the original lesson number for related notes.
+7. Place non-numbered prerequisite or supplementary videos in a separate section.
+8. Update the coverage map when notes are corrected or expanded.
 
-Explain:
+Maintain a recommended learning sequence if playlist order is not sufficient. Explain why one lesson should precede another.
 
-1. The initial state.
-2. The input or problem.
-3. The operations performed.
-4. Intermediate states.
-5. The final result.
-6. Why that result was produced.
+## Editing Existing Notes
 
-Use tables to represent changing values, variables, execution states, or data structures wherever appropriate.
+When asked to improve existing notes:
 
-## 6. Comparisons and Trade-offs
+1. Compare the draft against the source.
+2. Identify missing core concepts, incorrect definitions, unsupported claims, and misleading comparisons.
+3. Preserve valid existing wording.
+4. Add missing content surgically.
+5. Remove contradictions and duplicate sections.
+6. Add labels for source-grounded and supplementary content.
+7. Report the exact files changed and the kind of improvement made.
 
-Whenever multiple approaches, technologies, methods, or concepts are discussed, create comparison tables covering relevant aspects such as:
+Do not rewrite a whole file merely to change style if targeted edits solve the problem.
 
-- Purpose
-- Working mechanism
-- Advantages
-- Disadvantages
-- Performance
-- Complexity
-- Suitable use cases
-- Limitations
-- Key differences
+## Final Quality Checklist
 
-Explain the reasoning behind choosing one approach over another when the source supports such a conclusion.
+Before returning the notes, verify:
 
-## 7. Key Terms and Definitions
+- [ ] Every major source concept is included.
+- [ ] Technical terms are defined before use.
+- [ ] Commands and values match the source.
+- [ ] Examples include enough intermediate reasoning.
+- [ ] Diagrams explain real workflows.
+- [ ] Supplementary claims are labeled.
+- [ ] Unsupported information is absent.
+- [ ] Acronyms are expanded.
+- [ ] Mistakes explain why the wrong assumption fails.
+- [ ] Revision and recall sections cover the central lesson.
+- [ ] The result can stand alone without rewatching the source.
+- [ ] No irrelevant transcript filler remains.
 
-Create a comprehensive glossary of important technical terminology.
+For playlists, also verify:
 
-For every term, provide:
-
-- Plain-language definition.
-- Technical definition, where necessary.
-- Relevant context or example.
-- Relationship with other concepts.
-
-Expand abbreviations and acronyms when they first appear.
-
-## 8. Common Mistakes and Misconceptions
-
-Highlight relevant:
-
-- Common implementation mistakes.
-- Frequently confused concepts.
-- Incorrect assumptions.
-- Important exceptions.
-- Edge cases.
-- Subtle technical differences.
-- Potential pitfalls.
-
-Explain why something is incorrect rather than simply stating that it is wrong.
-
-Clearly distinguish source-discussed mistakes from supplementary educational guidance.
-
-## 9. Quick Revision Cheat Sheet
-
-At the end, provide a condensed revision section containing:
-
-- Essential concepts.
-- Important formulas.
-- Core principles.
-- Critical technical differences.
-- Important workflows.
-- Rules to remember.
-- Useful code patterns.
-- Frequently overlooked details.
-
-This section should allow me to revise the entire topic quickly after studying the detailed notes.
-
-## 10. Active Recall and Self-Assessment
-
-Generate questions based on the content:
-
-- Fundamental conceptual questions.
-- Technical questions.
-- Why-based questions.
-- Scenario-based questions.
-- Implementation questions, where applicable.
-- Interview-style questions, where relevant.
-
-Provide answers in a separate subsection so I can test myself before reading them.
-
-## 11. Final Concept Map
-
-Conclude with a concept map showing how all major topics connect to one another.
-
-The concept map should help me understand the subject as a complete system rather than a collection of disconnected definitions.
-
-## Formatting Requirements
-
-- Use clear headings and nested subheadings.
-- Use structured bullets and numbered steps.
-- Highlight important keywords in bold.
-- Use tables for comparisons and dry runs.
-- Use Mermaid flowcharts or ASCII diagrams wherever appropriate.
-- Use properly formatted mathematical expressions.
-- Use syntax-highlighted code blocks.
-- Maintain a logical learning progression.
-- Avoid unnecessary repetition, generic introductions, and filler.
-- Do not include video links or timestamps.
-
-## Required Output Structure
-
-1. Topic Overview and Prerequisites
-2. Comprehensive Topic-by-Topic Explanation
-3. Integrated Flowcharts and Architecture Diagrams
-4. Technical Implementation and Internal Working
-5. Examples and Step-by-Step Dry Runs
-6. Comparisons and Trade-offs
-7. Key Terms and Definitions
-8. Common Mistakes and Important Nuances
-9. Quick Revision Cheat Sheet
-10. Active Recall Questions and Answers
-11. Final Concept Map
-
-Integrate diagrams, examples, and technical explanations directly into relevant topics rather than unnecessarily duplicating information across sections.
-
-## Final Quality Check
-
-Before completing the notes, verify that:
-
-- Every significant concept from the source has been covered.
-- No important technical details have been omitted.
-- Complex workflows have suitable diagrams.
-- Difficult concepts have understandable explanations.
-- Examples include intermediate reasoning.
-- Supplementary information is clearly distinguished from source material.
-- The notes are sufficient for independent learning and future revision.
-- There are no unsupported factual claims.
-- No video links or timestamps are included.
-
-There is no fixed word limit. The depth and length of the notes should be determined by the complexity and amount of educational content in the source.
-
-**Prioritize completeness, conceptual clarity, technical depth, and long-term revision value. I want a textbook-quality learning resource, not a video summary.**
-
-## Input
-
-YouTube video or transcript:
-
-[INSERT HERE]
-
-## Playlist and Course Coverage Workflow
-
-When the source is a playlist or a course:
-
-1. Extract the playlist in order and preserve the playlist position, video title, video ID and source status.
-2. Create or update a course map before writing individual lesson notes.
-3. Mark each lesson as `Notes complete`, `Notes partial`, `Transcript needed`, or `Not yet covered`.
-4. Do not mark a lesson complete until the source transcript or another primary source has been checked for every major topic.
-5. Use one filename and numbering scheme consistently; if a numbered lesson changes scope, retain the original lesson number and add a title suffix.
-6. For videos that are supplementary rather than numbered lessons, record them separately and link the most relevant course module.
-7. Before each new note, compare the output against the actual transcript and add a short source-grounding note only when it adds useful traceability.
-
-## Source-Grounded Extraction Rules
-
-- First extract the title, chapters or major transitions, and the transcript.
-- Remove duplicate caption lines and timestamps when building a clean working transcript.
-- Separate source claims from supplementary explanations.
-- Label standard software facts that extend the speaker's explanation as `Supplementary explanation`.
-- Do not silently substitute a different SDLC, cloud platform or tool workflow for the one demonstrated in the video.
-- If the transcript omits implementation detail, stop at what is evidenced rather than inventing commands or configuration.
-- Keep product names, acronyms and the order of concepts exactly where it helps accurate recall.
-
-## Required Quality Additions
-
-Add these when applicable to a technical lesson:
-
-- Prerequisites and prior lessons.
-- Source lesson title and course position.
-- Definitions before examples.
-- A responsibility or role table for people and tools.
-- Commands or configuration with purpose and expected result.
-- Failure cases and troubleshooting steps.
-- A minimum and a recommended hands-on exercise.
-- Interview relevance without unsupported claims.
-- Explicitly identified coverage gaps and the next lesson that fills them.
+- [ ] Every source position is preserved.
+- [ ] Covered and missing modules are clearly separated.
+- [ ] Note filenames match the course numbering.
+- [ ] Coverage status is accurate.
