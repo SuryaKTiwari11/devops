@@ -49,6 +49,22 @@ The last request needs another host or a smaller allocation. In this simplified 
 | Where can capacity sit idle? | Inside a server assigned to one team | Across the shared host if guests are oversized |
 | What is shared? | Applications may share one operating system | Guests share physical resources through the hypervisor |
 
+## Source scenario and hypervisor tools
+
+The source uses a server that can provide 4 GiB of memory and 4 processor units, while a single application requires that same 4 GiB/4 CPU capacity. If all capacity is assigned to that application on a single physical server, the remaining placement and growth options are limited.
+
+Installing a hypervisor turns a physical server into a pool of logical virtual machines. The division is **logical, not a physical break of the server**. Examples named in the source include VMware and Oracle VirtualBox.
+
+```text
+Physical server
+├── Hypervisor
+│   ├── Virtual machine 1 → guest operating system + application
+│   └── Virtual machine 2 → guest operating system + application
+└── Other logical virtual machines
+```
+
+On a cloud platform, the user requests a virtual machine through a console or API. The cloud provider chooses suitable physical capacity and instructs a hypervisor to create the VM. The provider then supplies access details such as an IP address. The customer manages the guest environment, but does not normally control which physical rack or server hosts it.
+
 ## Glossary and common mistakes
 
 - **Host** means the physical machine providing resources. **Guest** means the system running inside the virtual environment.

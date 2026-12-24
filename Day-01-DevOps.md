@@ -47,6 +47,19 @@ A checkout feature works locally. The test server lacks a library. A manual inst
 
 For an interview, explain the delivery problem first. Describe one manual handoff, how you automated it and how you checked the outcome. Naming tools alone leaves the problem and result unclear.
 
+## How DevOps is broader than CI/CD
+
+The source describes **CI/CD** as continuous integration and continuous delivery, but it does not treat CI/CD as the complete definition of DevOps. The four operational pillars used in the lesson are:
+
+| Area | Lesson concept | Why it matters |
+|---|---|---|
+| Automation | Reduce repeated manual work | Releases and environment changes happen more consistently |
+| Quality | Prevent defective delivery | Faster work is useful only if the result remains reliable |
+| Monitoring | Report failures or abnormal behavior | Teams receive evidence from systems in operation |
+| Continuous testing | Verify automation and application behavior | Testing prevents automation from becoming a fast path to defects |
+
+This means a useful DevOps answer can combine **automation, quality, monitoring and continuous testing** rather than listing CI/CD tools alone.
+
 ## Active recall · Supplementary practice
 
 1. **Why can delivery be slow when coding is fast?** Provisioning, testing and release requests can each sit in a queue.

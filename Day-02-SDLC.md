@@ -16,6 +16,20 @@ The **software development lifecycle (SDLC)** describes how a need becomes worki
 | Deployment | How will users get the verified version? | Running release |
 | Maintenance | What breaks or needs improvement in use? | Fixes and new requirements |
 
+## Who works through the cycle
+
+The source uses an e-commerce example and identifies several responsibilities:
+
+| Responsibility | Typical concern in the lesson |
+|---|---|
+| Product owner or business analyst | Gather feedback and requirements from customers and stakeholders |
+| Architect | Translate requirements into a design |
+| Developer | Write and build the implementation |
+| Tester or QA role | Verify behavior against requirements |
+| DevOps or release role | Automate movement between environments and support deployment |
+
+These roles are responsibilities rather than rigid job assignments. In smaller teams, one person may cover more than one role.
+
 A requirement describes observable behavior. Design translates it into decisions about components and their interactions. A high-level design shows the major services and their connections. A low-level design explains how an individual component handles its work. Testers need the original requirement to decide whether the implementation is correct.
 
 ## Where DevOps fits

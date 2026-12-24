@@ -226,3 +226,39 @@ There is no fixed word limit. The depth and length of the notes should be determ
 YouTube video or transcript:
 
 [INSERT HERE]
+
+## Playlist and Course Coverage Workflow
+
+When the source is a playlist or a course:
+
+1. Extract the playlist in order and preserve the playlist position, video title, video ID and source status.
+2. Create or update a course map before writing individual lesson notes.
+3. Mark each lesson as `Notes complete`, `Notes partial`, `Transcript needed`, or `Not yet covered`.
+4. Do not mark a lesson complete until the source transcript or another primary source has been checked for every major topic.
+5. Use one filename and numbering scheme consistently; if a numbered lesson changes scope, retain the original lesson number and add a title suffix.
+6. For videos that are supplementary rather than numbered lessons, record them separately and link the most relevant course module.
+7. Before each new note, compare the output against the actual transcript and add a short source-grounding note only when it adds useful traceability.
+
+## Source-Grounded Extraction Rules
+
+- First extract the title, chapters or major transitions, and the transcript.
+- Remove duplicate caption lines and timestamps when building a clean working transcript.
+- Separate source claims from supplementary explanations.
+- Label standard software facts that extend the speaker's explanation as `Supplementary explanation`.
+- Do not silently substitute a different SDLC, cloud platform or tool workflow for the one demonstrated in the video.
+- If the transcript omits implementation detail, stop at what is evidenced rather than inventing commands or configuration.
+- Keep product names, acronyms and the order of concepts exactly where it helps accurate recall.
+
+## Required Quality Additions
+
+Add these when applicable to a technical lesson:
+
+- Prerequisites and prior lessons.
+- Source lesson title and course position.
+- Definitions before examples.
+- A responsibility or role table for people and tools.
+- Commands or configuration with purpose and expected result.
+- Failure cases and troubleshooting steps.
+- A minimum and a recommended hands-on exercise.
+- Interview relevance without unsupported claims.
+- Explicitly identified coverage gaps and the next lesson that fills them.
