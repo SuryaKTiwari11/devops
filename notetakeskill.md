@@ -31,6 +31,50 @@ The result must:
 - Be written for **practical job use, interview recall, job switching, and independent thinking**.
 - Prepare the reader to answer follow-up questions, explain decisions, troubleshoot problems, and perform work without an AI assistant.
 
+## Clear, Easy-to-Understand Language
+
+Write for a learner who may be new to the topic or may not speak English as a first language. Keep the technical depth; make the wording easier, not the ideas less accurate.
+
+- Prefer common words and direct sentences.
+- Explain one main idea per sentence. Split long sentences that combine several actions or reasons.
+- Use active voice and name the person, system, or tool doing the action.
+- Explain a technical term in plain language the first time it appears, then use the term consistently.
+- Expand an acronym at first use, for example, **software development lifecycle (SDLC)**.
+- Replace vague wording such as “the process is optimized” with who changes what and how that helps.
+- Explain cause and effect: what happened, why it happened, and what to do next.
+- Use specific examples from the source before adding analogies. Label invented examples as sample scenarios.
+- Avoid unexplained abbreviations, unnecessary jargon, overly formal wording, idioms, and filler.
+- Do not make every sentence a bullet. Use short paragraphs to explain ideas and lists for steps or related items.
+- Keep interview answers natural and speakable aloud. A learner should be able to say the answer without memorizing complex sentences.
+- Keep important technical distinctions and caveats. Plain language must not turn a nuanced concept into a false rule.
+
+### Explain Roles and Processes Clearly
+
+When a topic involves teams or a lifecycle:
+
+- State who is responsible for each activity.
+- Distinguish the DevOps engineer's contribution from the developer, tester, architect, product owner, and operations team's work.
+- Explain where collaboration happens; do not imply one role owns the whole lifecycle.
+- Show the sequence from request or problem to implementation, verification, release, and feedback.
+- For every handoff, say what information or result passes to the next person or stage.
+
+Prefer:
+
+> “The developer changes the code. The pipeline builds it and runs tests. If a test fails, it reports the failure so the developer can fix it before release.”
+
+Avoid:
+
+> “DevOps optimizes the SDLC through automated enablement.”
+
+### Readability Check
+
+Before finishing, read the notes as if explaining them to a new teammate. Rewrite any sentence that leaves these questions unclear:
+
+1. What does this mean?
+2. Who or what performs the action?
+3. Why does it matter?
+4. What would I see or do in a real job?
+
 ## Interview and Job-Readiness Perspective
 
 Design notes for a person who must perform the work and answer questions in real time.
@@ -336,6 +380,9 @@ Before returning the notes, verify:
 - [ ] Supplementary claims are labeled.
 - [ ] Unsupported information is absent.
 - [ ] Acronyms are expanded.
+- [ ] A new learner can understand the wording without weakening technical accuracy.
+- [ ] Roles, actions, reasons, and handoffs are clear.
+- [ ] Interview answers sound natural when spoken aloud.
 - [ ] Mistakes explain why the wrong assumption fails.
 - [ ] Revision and recall sections cover the central lesson.
 - [ ] The result can stand alone without rewatching the source.
