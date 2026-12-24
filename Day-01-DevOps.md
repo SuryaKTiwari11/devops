@@ -2,24 +2,38 @@
 
 > **Source** · DevOps Zero to Hero · Playlist position 1. English auto-captions checked. Practice and interview examples are supplementary.
 
-## Overview and prerequisites
+## What you’ll learn
 
-Start with the difference between writing a feature and delivering it. A developer can finish a feature on a laptop while customers still use yesterday's version. **DevOps brings development and operations together to make the journey from code to working software faster and more reliable.** No prior tooling experience is required.
+A developer finishes a feature on a laptop. Customers still see the old version. What needs to happen before they can use the new feature?
 
-## Where delivery slows down
+**DevOps** is a way for development and operations teams to work together. They share responsibility for getting changes to users quickly and keeping the software reliable. You can follow this lesson without knowing any tools.
 
-Developers implement changes. Operations teams provide machines and keep applications running. Quality assurance (QA) teams check whether the software behaves as expected. When each group waits for a separate request, a short change can spend most of its time in queues.
+## Who does what during a release?
 
-Imagine a developer asking for a server. An administrator checks capacity and prepares the machine. Someone installs dependencies, another person copies the application, and a tester checks the result. If the environment differs from the developer's machine, the teams must trace the difference and repeat part of the work.
+A **release** makes a version of the software available to users. Here is how the teams in the lesson share the work.
 
-## Four ways to improve delivery
+1. The **developer** saves the changed code in a shared project folder called a **repository**. It keeps a history of changes so the team can find the exact version to test.
+2. The **build and release engineer** takes that version and turns it into a package the team can install. This step is the **build**.
+3. The **quality assurance (QA) team** tests the package. If a feature fails, the tester sends the developer the steps to repeat the problem and explains what should have happened.
+4. The **systems administrator** prepares the server, a computer that runs the application. The release team installs the tested package there. Installing a version is called **deployment**.
+5. The **operations team** checks that customers can use the application. If something goes wrong, the team shares the error details with the developer.
 
-| Practice | What changes | Why it helps |
+A small fix can take days if each person has to wait for the next team. A DevOps engineer works with these teams to find the delays and automate steps they repeat.
+
+## What helps teams deliver changes safely?
+
+| Practice | What the team does | Why it helps |
 |---|---|---|
-| Automation | Encode repeatable steps in scripts or jobs | Each release follows the same procedure |
-| Infrastructure management | Prepare and configure the resources the application needs | Teams can reproduce a working environment |
-| Continuous integration (CI) | Merge changes frequently and check the combined code | Developers discover incompatible changes early |
-| Continuous delivery (CD) | Keep validated changes ready for release | Teams can release a tested version when needed |
+| Automation | Write a script that repeats setup steps | Each server gets the same setup |
+| Code quality | Review changes and check the code for errors | Developers can fix problems before release |
+| Continuous testing | Run tests every time the code changes | The team can see which change broke a feature |
+| Continuous monitoring | Watch the running application for errors | The team can spot problems that affect customers |
+
+### How do teams check changes before release?
+
+With **continuous integration (CI)**, developers combine their changes often. An automated sequence of steps called a **pipeline** builds and tests the combined code. With **continuous delivery (CD)**, the team keeps a tested version ready to release. The team can still decide when to release it.
+
+A pipeline can test an application, but it cannot tell you how customers are using it unless you also collect information from the running service. That is why monitoring matters after deployment.
 
 ### How the pieces work together
 
@@ -29,15 +43,19 @@ Code change → Build → Automated checks
                             └─ Pass → Release package → Deploy to prepared server
 ~~~
 
-1. A build turns source files into a usable package. A check examines that version.
-2. A failure gives the developer a specific problem to investigate. The corrected version goes through the checks again.
-3. A passing package can be deployed once the destination has the required resources and configuration. Preparing infrastructure and building software solve different parts of delivery.
+1. The build creates a package from the developer’s code. The pipeline runs tests on that version.
+2. If a test fails, the developer reads the error report, fixes the problem and starts a new build.
+3. If the tests pass, the release team checks that the server has the right settings and libraries. The team can then install the package.
 
-## Sample scenario · Supplementary dry run · A missing dependency
+## Sample scenario · A missing dependency
 
-A checkout feature works locally. The test server lacks a library. A manual installation fixes that server, but the next server will fail in the same way. Add the library to the environment setup, prepare a fresh server and run the checkout test again. A passing test on the fresh machine gives evidence that the setup is reproducible.
+A checkout page works on a developer’s laptop but fails on the test server. The error says a library is missing. A **dependency** is something the application needs to run. Here, the dependency is a library, a collection of code the checkout page uses.
 
-**Trade-off.** A manual repair may be quicker for one machine. Automating setup takes initial effort and saves repeated work across machines. An incorrect script can repeat the same mistake everywhere, so verify the result.
+1. Compare the libraries on the laptop and the test server. Identify the missing library and its version.
+2. Add that version to the setup script. Installing it by hand would fix only the current server.
+3. Run the script on a fresh test server. Try checkout again. If the order goes through, the team has shown that the script can set up a second machine correctly.
+
+Writing the script takes time. Test it before using it on more servers because a mistake in the script can affect every server.
 
 ## Terms and common mistakes
 
@@ -45,50 +63,38 @@ A checkout feature works locally. The test server lacks a library. A manual inst
 - **Build** produces a package. **Deployment** installs a version into an environment. A successful build alone says little about whether users can reach it.
 - **Supplementary distinction.** Continuous delivery allows a release decision. Continuous deployment automatically releases changes that pass the required checks.
 
-## Source · Trace the handoffs and explain your role
+## What does a DevOps engineer do each day?
 
-A developer checks code into a shared version-control repository. A build and release engineer retrieves it, produces a binary (a runnable build output) and makes it available for testing. Testers exercise that version. A systems administrator prepares the destination. The release then moves through environments such as staging, where teams rehearse the release, and production, where customers use it.
-
-Each handoff can introduce a wait. If a security fix is urgent, waiting for someone to prepare a machine matters as much as the time spent coding. Automating a faulty step also reproduces the fault faster. The lesson pairs automation with code quality, continuous testing and continuous monitoring. Testing checks expected behavior. Monitoring tells the team what happens after the software starts running.
+The engineer checks failed jobs, fixes setup scripts and talks to developers about slow releases. Before choosing a new tool, ask which step causes the delay. After the change, check whether that step still makes people wait.
 
 ### Interview preparation
 
-The instructor recommends distinguishing total professional experience from time spent doing DevOps work. A beginner can describe a learning exercise and explain what they actually verified. An experienced candidate can describe current responsibilities, a specific delivery problem and their own contribution. Be ready to explain each tool you mention and how you work with developers.
-
-**Daily work** includes finding manual steps, maintaining existing automation, investigating failed jobs and evaluating whether a new tool would improve delivery. Ask which delay it removes and how the team would recognize success.
+If you are new to DevOps, describe a practice task and what you checked. If you have worked in other roles, say how long you worked in each role. Explain what you did yourself and where teammates helped.
 
 ## Quick revision
 
-For an interview, explain the delivery problem first. Describe one manual handoff, how you automated it and how you checked the outcome. Naming tools alone leaves the problem and result unclear.
+A build creates a package. Tests check its behavior. Deployment puts it on a server. Monitoring shows what happens when people use it.
 
-## How DevOps is broader than continuous integration and continuous delivery (CI/CD)
+## Practice and interview questions
 
-The source describes **CI/CD** as continuous integration and continuous delivery, but it does not treat CI/CD as the complete definition of DevOps. The four operational pillars used in the lesson are:
-
-| Area | Lesson concept | Why it matters |
-|---|---|---|
-| Automation | Reduce repeated manual work | Releases and environment changes happen more consistently |
-| Quality | Prevent defective delivery | Faster work is useful only if the result remains reliable |
-| Monitoring | Report failures or abnormal behavior | Teams receive evidence from systems in operation |
-| Continuous testing | Verify automation and application behavior | Testing prevents automation from becoming a fast path to defects |
-
-This means a useful DevOps answer can combine **automation, quality, monitoring and continuous testing** rather than listing CI/CD tools alone.
-
-## Supplementary explanation · Independent practice
-
-**Sample scenario** · Fictional exercise, not personal experience. Use a private worksheet with dummy data. Keep the original for comparison and discard the working copy to undo changes.
+**Sample scenario** — This is a practice exercise, not personal experience. Work on a copy of the example so you can start again.
 
 ### Exercise · Read a release record
 
-1. Copy this job history into a worksheet. Build A passed, tests A failed, deployment A skipped. Build B passed, tests B passed, deployment B succeeded, application check B failed.
-2. Mark the first failure in each run. For A, inspect the test report. For B, compare application logs and configuration with the last healthy version.
-3. Hold A. For B, use the approved recovery procedure to restore the last healthy package and repeat the application check. Record whether users can complete the affected action. Keep release access limited to authorized operators.
+| Release | Build | Tests | Deployment | Can users complete checkout? |
+|---|---|---|---|---|
+| A | Passed | Failed | Skipped | Unknown |
+| B | Passed | Passed | Finished | No |
+
+1. Find the first failure in each row. For A, send the developer the failed test and its expected result. Keep A out of production, the system real customers use.
+2. For B, read the application logs, which record events and errors. Compare the settings with the last working version.
+3. Ask an authorized operator to follow the team’s recovery steps. If the team restores the previous version, repeat checkout. Tell the manager which action failed and whether customers can now place orders.
 
 **Weak answer** — “I use automation tools.”
 
-**One-minute answer** — “A release can pass its build and still leave customers unable to use the service. I would automate repeatable steps, test the package before promotion and check the running application afterward. In run B the release job finished, but the application check failed. I would stop further rollout, restore the previous healthy version and repeat the check. The extra checks take time, but they give the team evidence that service has recovered.”
+**Stronger answer** — “Customers couldn’t check out even though the deployment finished. I’d pause the release and check the logs. If we needed to restore the previous version, I’d ask the release team to do that. Then I’d place a test order. That extra check takes time, but it tells us whether checkout works again.”
 
-### Active recall
+### Test yourself
 
 1. What does continuous integration check?
 2. Why test the automation itself?
@@ -98,8 +104,8 @@ This means a useful DevOps answer can combine **automation, quality, monitoring 
 
 1. Whether combined changes build and pass the configured checks.
 2. A faulty setup script can introduce the same defect on every machine.
-3. Share the first failing test and its expected result. Report the affected user action, recovery status and latest verification result to the manager.
+3. For A, check the first failed test. For B, tell the manager that checkout failed and whether a test order worked after recovery.
 
-## Final concept map
+## Concept map
 
 Shared responsibility → repeatable setup and automated checks → earlier feedback → more dependable releases.

@@ -1,6 +1,6 @@
 # DevOps Zero to Hero Course Map
 
-The notes are checked against English captions for their corresponding videos. Transcript files are kept locally and ignored by Git; use the video IDs below to retrieve them if needed. `Notes complete` means the draft was checked against the captions.
+Days 1–3 use plain English, step-by-step examples and interview questions. Day 3 is the fourth video because the third video covers prerequisites. The other 56 videos still need notes.
 
 ## Playlist order
 

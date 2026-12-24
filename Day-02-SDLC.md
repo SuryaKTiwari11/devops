@@ -2,37 +2,42 @@
 
 > **Source** · DevOps Zero to Hero · Playlist position 2. English auto-captions checked. Practice and interview examples are supplementary.
 
-## Overview and prerequisites
+## What you’ll learn
 
-The **software development lifecycle (SDLC)** describes how a need becomes working software. Recall the difference between building a package and deploying it. This lesson asks where a team can shorten the time between making a change and finding out whether it works.
+The **software development lifecycle (SDLC)** is the set of steps a team follows to turn an idea into working software. Day 1 explained how teams build and release software. Here we go back to the first question. What do customers need?
 
-## Follow a requirement through the lifecycle
+## How a store adds a children’s clothing section
 
-| Phase | Question to answer | Output used by the next phase |
+In the lesson, a seller suggests adding children’s clothing to an online store. Before anyone writes code, the team checks whether shoppers want it. If few customers are interested, the team can spend its time on another feature.
+
+A **requirement** describes what the software must do. For example, a shopper should be able to open the children’s section and see clothes for children. The tester uses this requirement to decide whether the feature works.
+
+| Step | Who does the work? | What does the next person receive? |
 |---|---|---|
-| Planning | What problem deserves work? | Scope and priorities |
-| Requirements analysis | What must users be able to do? | Testable expectations |
-| Design | How will the parts interact? | Architecture and component responsibilities |
-| Implementation | How do we express the design in code? | Source changes |
-| Testing | Does the change satisfy the requirements? | Results and defects |
-| Deployment | How will users get the verified version? | Running release |
-| Maintenance (supplementary) | What breaks or needs improvement in use? | Fixes and new requirements |
+| Planning | The product owner decides which problem to solve | The business analyst gets a proposal to check with shoppers |
+| Requirements | The business analyst asks customers what they need | The architect and testers get a written description of the expected result |
+| Design | The architect decides how the parts of the store will work together | Developers get a plan for the store and its individual parts |
+| Development | A developer writes the code and asks a teammate to review it | The team gets reviewed code that it can build into a package |
+| Testing | Testers compare the items on the screen with the expected items | Developers get details of any errors. The release team gets the test results |
+| Deployment | The release team installs the approved version on the live system | Shoppers can use the new section and report problems |
+| Maintenance (supplementary) | Operations staff investigate reports and developers fix bugs | The team gets fixes to test or ideas for the next round of planning |
 
-## Who works through the cycle
+One person may do several of these jobs. The team still needs to agree on what each person will deliver.
 
-The source uses an e-commerce example and identifies several responsibilities:
+### What goes into a design?
 
-| Responsibility | Typical concern in the lesson |
-|---|---|
-| Product owner or business analyst | Gather feedback and requirements from customers and stakeholders |
-| Architect | Translate requirements into a design |
-| Developer | Write and build the implementation |
-| Tester or quality assurance (QA) role | Verify behavior against requirements |
-| DevOps or release role | Automate movement between environments and support deployment |
+The lesson asks how the store will handle more shoppers during a busy season. A **replica** is another running copy of an application. The team can plan how many copies it needs to handle the extra requests.
 
-These roles are responsibilities rather than rigid job assignments. In smaller teams, one person may cover more than one role.
+| Document | What it explains | Question it answers |
+|---|---|---|
+| High-level design (HLD) | The main parts of the system and how they connect | Which database will we use? How many copies of the application should run? |
+| Low-level design (LLD) | The steps inside one part of the system | How should the catalogue choose which products to show? |
 
-A requirement describes observable behavior. Design translates it into decisions about components and their interactions. A high-level design shows the major services and their connections. A low-level design explains how an individual component handles its work. Testers need the original requirement to decide whether the implementation is correct.
+### How does a developer get the work?
+
+The team records a task in **Jira**, a tool for tracking work. The developer reads the task, changes the code and opens a **pull request (PR)**. This asks a teammate to review the change before the team adds it to the shared code.
+
+A **DevOps engineer** helps developers and testers set up a **pipeline**, a series of automated steps. The pipeline builds the application, runs tests and reports the result. The team can try the package in **staging**, a place to practise a release before real customers use it. **Production** is the live system customers use.
 
 ## Where DevOps fits
 
@@ -43,13 +48,13 @@ Plan → Analyse → Design → Code → Build → Test → Deploy → Observe
 New planning decisions ←──────────── User feedback ─────────┘
 ~~~
 
-1. Planning and analysis establish the expected result. Design gives developers an implementation plan.
-2. Each submitted change can trigger a build and tests. A failed check returns evidence to the developer before release.
-3. A validated package moves into the target environment. Observations from actual use inform the next planning cycle.
+1. The team agrees on what users should see. The architect explains how to build it.
+2. The pipeline checks each change. If a test fails, the developer gets the expected result and the actual result. The developer fixes the code and tries again.
+3. After the checks pass, the release team can install the package. Customer feedback helps the product owner decide what to work on next.
 
-**Why automate the middle?** If developers finish several changes before anyone tests them, a failure implicates the entire batch. Checking smaller changes sooner narrows the investigation. Repeatable deployment also reduces the number of manual operations between a passing test and a running release.
+**Why test small changes?** If ten changes arrive together and a test fails, the developer may have to check all ten. Running the test after each change helps the developer find the cause sooner.
 
-## Sample scenario · Supplementary dry run · A shopping cart
+## Sample scenario · A shopping cart
 
 Suppose customers want to change quantities in their cart. The requirement specifies that two items costing ₹150 each should total ₹300.
 
@@ -63,66 +68,55 @@ Suppose customers want to change quantities in their cart. The requirement speci
 
 The test caught a business error because the team specified the expected value before implementation. A build alone could never establish that the price was correct.
 
-## Comparisons and trade-offs
+## How do teams plan the work?
 
-| Approach | Benefit | Cost |
+**Waterfall** teams usually finish one phase before starting the next. **Iterative development** means repeating the cycle and improving the software each time. Some **Agile** teams plan small pieces of work in short periods called **sprints**.
+
+| Approach | Benefit | What can go wrong? |
 |---|---|---|
-| Sequential waterfall phases | Clear handoffs for stable requirements | Late changes can require revisiting earlier work |
-| Agile iterations | Users can evaluate smaller increments sooner | Teams must revisit priorities regularly |
-| Repeated manual checks | People can explore unexpected behavior | Repetition adds delay |
-| Automated checks | Fast feedback on defined cases | Someone must maintain the tests |
+| Waterfall | Each team knows what it must finish before the next phase | A late change can force the team to redo the design |
+| Short sprints | Customers can try a small change sooner | Finished changes can still wait for someone to release them |
+| Manual testing | A tester can explore an unexpected result | Repeating the same checks takes time |
+| Automated testing | The team gets quick answers to known questions | Someone must update tests when requirements change |
 
-Agile concerns how teams plan and iterate. DevOps connects development and operation of the software across those iterations. Choose tools by identifying the delay or failure they should address.
+Agile helps a team decide what to work on next. DevOps helps the team build, test, release and run that work. A team can finish a sprint on time and still spend days waiting for a server.
 
 ## Glossary and common mistakes
 
-- **Artifact** means the output of a build, such as a packaged application. A **pipeline** is the sequence of jobs that builds, checks and delivers it.
-- **Production** is the environment serving real users. A test environment lets the team evaluate changes before exposing users to them.
-- **Supplementary pitfall.** A passing test for quantity one would miss the cart bug. Include a case where the expected result changes.
-
-## Source · From a proposed children's catalogue to a release
-
-A merchant suggests adding children's clothing to a store. The product owner and business analyst gather feedback. If customers have little interest, the team can reconsider before paying for development. If demand exists, document what the catalogue must do so designers and testers have a shared reference.
-
-| Design document | Decision | Question for review |
-|---|---|---|
-| High-level design (HLD) | Choose the database and number of application copies, called replicas | Can the system handle seasonal traffic? |
-| Low-level design (LLD) | Specify how a component implements its assigned behavior | What should the developer build inside this component? |
-
-Developers take work items from Jira, a tool for tracking tasks, and submit changes to a shared repository. A pull request (PR) lets a peer review the proposed changes. After integration, teams build and test the application, verify it in staging and deploy the accepted version. Feedback can start another cycle.
-
-**Waterfall** organizes work into successive phases. **Iterative development** revisits the work in cycles. **Agile** teams can plan small increments in short periods called sprints. Even a short sprint can end in a long release queue. The lesson focuses DevOps effort on building, testing and deploying, while asking engineers to understand the earlier decisions that give those steps meaning.
+- An **artifact** is a file the build produces, such as an application package. The pipeline runs the steps that create and check that file.
+- **Supplementary example.** One item costs ₹150. A broken cart that always shows ₹150 would pass a test for one item. Change the quantity to two and check for ₹300 to expose the error.
 
 ## Quick revision
 
-Requirements define success. Design assigns responsibilities. Implementation creates the change. Testing compares actual and expected behavior. Deployment makes the change available. Maintenance feeds experience back into planning.
+Ask three questions before release. What did the customer ask for? What did the software actually do in testing? Who will check it after it goes live?
 
-## Supplementary explanation · Independent practice
+## Practice and interview questions
 
-**Sample scenario** · Fictional exercise, not personal experience. Use a private worksheet with dummy data. Keep the original for comparison and discard the working copy to undo changes.
+**Sample scenario** — This is a practice exercise, not personal experience. Work on a copy of the example so you can start again.
 
 ### Exercise · Review a catalogue change
 
-1. Write a requirement that a shopper can open the children's category and see its items. Prepare a test catalogue with one children's item and one adult item.
-2. Compare the requirement with the result in staging. Expect only the children's item. An empty result and a result containing both items are different failures.
-3. For an empty result, check that the test data loaded. For both items, inspect the category filter. Attach expected and observed items to the work item, return the change for correction and rerun the same test before promotion. Keep test data separate from customer records.
+1. Use a test store with a child’s shirt and an adult jacket. Keep real customer data out of the exercise.
+2. Open the children’s section. You should see only the shirt.
+3. If you see nothing, check whether the shirt exists in the test store. If you see both products, check the rule that selects items by category.
+4. Record what you expected and what you saw in Jira. Ask the developer to fix the error. Repeat the same check in staging before release. Remove the two test products when you finish.
 
-**Weak answer** — “DevOps starts when someone deploys.”
+**Weak answer** — “DevOps starts at deployment.”
 
-**One-minute answer** — “The catalogue team needs fast feedback on changes. I would turn its agreed behavior into a repeatable test and run it against each proposed build. If the catalogue includes adult items, the test should block promotion and show the developer the unexpected result. Maintaining fixtures takes work, but the team can see whether the corrected build returns exactly the intended item before release.”
+**Stronger answer** — “Shoppers should see only children’s clothes in this section. I’d work with a tester to check that rule every time we build the store. If the jacket appears, I’d stop the release and show the developer which item was wrong. We have to keep the test data up to date, but we can catch this mistake before customers see it.”
 
-### Active recall
+### Test yourself
 
 1. Why check demand before design?
-2. Where would you record replica count? What follow-up belongs in component design?
+2. Which design gives the number of replicas? Which one explains how to select products?
 3. Which check distinguishes a successful build from a correct catalogue?
 
 ### Answers
 
-1. Early feedback can prevent investment in an unwanted feature.
-2. Record capacity decisions in the HLD. Specify the component's selection logic in the LLD.
-3. Compare the actual items with the agreed set. A successful build establishes that the package was produced.
+1. The team can find out whether customers want the feature before spending time building it.
+2. The HLD gives the number of copies. The LLD explains how the catalogue selects products.
+3. Check that the shirt appears and the jacket stays hidden. A build can succeed even when the store shows the wrong items.
 
-## Final concept map
+## Concept map
 
-User need → requirement → design → implementation → verification → release → feedback → revised need.
+Customer request → written requirement → design → code → tests → release → customer feedback → next change.

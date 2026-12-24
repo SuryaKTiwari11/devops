@@ -2,34 +2,56 @@
 
 > **Source** · DevOps Zero to Hero · Playlist position 4. English auto-captions checked. Practice and interview examples are supplementary.
 
-## Overview and prerequisites
+## What you’ll learn
 
-An application needs somewhere to run. A physical server supplies processing power, memory and storage. A **virtual machine (VM)** gives a team a computer of its own from a share of those resources. Start with the idea that an operating system manages the hardware available to its programs.
+A **physical server** is a real computer. Its processor runs instructions, its memory holds data while programs run, and its storage keeps files. A **virtual machine (VM)** is a computer created by software. It uses part of a physical server’s resources and runs its own operating system.
 
-## Why divide a server?
+## Why share a server?
 
-Imagine several teams asking for machines. Buying a physical server for each team leaves capacity idle whenever a team uses only a fraction of its machine. Putting everyone in the same operating system creates a different problem. One team's configuration changes can affect another team's application.
+In the lesson, a company buys servers for several teams. One application needs just four cores of the central processing unit (CPU) and four gigabytes (GB) of memory. A core is a part of the processor that can run instructions.
 
-Virtualization lets several independent operating systems run on one physical host. Each team sees a machine with its own assigned resources and can manage its software separately. The organization can use spare capacity while keeping the environments separate.
+| Resource | What the server has | What the application needs | What remains in this example |
+|---|---:|---:|---:|
+| Memory | 100 GB | 4 GB | 100 − 4 = 96 GB |
+| Processor cores | 100 | 4 | 100 − 4 = 96 |
 
-## Architecture and internal working
+If the team keeps the entire server for this application, other teams cannot use the spare capacity. If everyone installs software in the same operating system, one team’s changes may break another team’s application.
+
+**Virtualization** lets teams share the hardware while keeping their operating systems separate. The instructor compares this to building separate homes on one large piece of land. Each family has its own space.
+
+## How can two teams use one machine?
+
+The physical server is the **host**. Each VM runs its own **guest operating system**, the software that manages programs inside the VM. A **hypervisor** is the software that controls how the VMs share the host.
 
 ~~~text
-Team A → Application A → Guest operating system A → VM A ─┐
-                                                           ├→ Hypervisor → Physical host
-Team B → Application B → Guest operating system B → VM B ─┘
+Team A → VM A (application + guest operating system) ─┐
+                                                     ├→ Hypervisor → Physical server
+Team B → VM B (application + guest operating system) ─┘
 ~~~
 
-1. Each application asks its guest operating system for resources, just as it would on a dedicated computer.
-2. The guest sees virtual processors, memory and disks. It manages the programs inside its VM.
-3. The **hypervisor** manages access to the underlying hardware. It schedules work on physical processors and maintains boundaries between guests.
-4. The host supplies the actual computing capacity. Both environments ultimately depend on that machine.
+1. An application asks its guest operating system for memory or time on a processor.
+2. The guest sees virtual processors, memory and disks. It uses these to run its programs.
+3. The hypervisor decides when each VM can use a physical processor. It also keeps each VM’s memory separate.
+4. The physical server does the work. Both VMs depend on that server.
 
-### From a server request to a usable VM
+The lesson mentions VMware and Oracle VirtualBox. You can install VirtualBox on a laptop to practise creating a VM.
 
-A team specifies the size and operating system it needs. The infrastructure provider finds capacity, creates the VM and starts the guest operating system. The team can then configure its application. Cloud services expose this process on demand. Amazon Elastic Compute Cloud (EC2) is an example of a service that offers virtual servers.
+## How does a cloud provider create a VM?
 
-## Sample scenario · Supplementary dry run · Can another VM fit?
+In the lesson, a user in Hyderabad wants to rent a server in Mumbai.
+
+1. The user opens the Amazon Web Services (AWS) website and selects Mumbai. A **region** is the geographic area where the provider runs the requested machine.
+2. The user chooses the size and operating system for an Amazon Elastic Compute Cloud (EC2) **instance**. In this example, an instance is a rented VM.
+3. In the lesson’s simplified model, AWS finds a physical server in Mumbai with enough resources. The hypervisor creates the VM and starts its operating system.
+4. AWS provides connection details, such as an Internet Protocol (IP) address. The address tells the user where to connect. The user still needs permission to sign in.
+
+AWS owns the hardware. The customer pays to use the VM. A DevOps engineer can send the same request through a script when several teams need similar machines. Day 4 covers the steps for creating one.
+
+## Supplementary explanation · How to read the numbers
+
+The first example assumes each team sets aside a fixed amount of memory and a fixed number of cores. We ignore the resources the hypervisor itself needs. A VM can have four cores assigned to it while its programs are idle. To find out how busy the cores are, check their actual use.
+
+## Sample scenario · Can another VM fit?
 
 Assume a host has 32 GiB of usable memory after system overhead. A gibibyte (GiB) is a unit of memory. In this exercise each reservation consumes its full stated amount.
 
@@ -42,69 +64,51 @@ Assume a host has 32 GiB of usable memory after system overhead. A gibibyte (GiB
 
 The last request needs another host or a smaller allocation. In this simplified model, free memory equals usable memory minus all accepted reservations. A real placement decision also considers processor, storage and other requirements.
 
-## Physical and virtual machines compared
+## Dedicated server or virtual machine?
 
-| Question | Dedicated physical server | Virtual machine |
+| Question | Dedicated server | Virtual machine |
 |---|---|---|
-| What does the team receive? | A hardware system | A guest computer backed by a host |
-| How does the team expand? | Acquire or assign hardware | Create another guest if capacity permits |
-| Where can capacity sit idle? | Inside a server assigned to one team | Across the shared host if guests are oversized |
-| What is shared? | Applications may share one operating system | Guests share physical resources through the hypervisor |
-
-## Source scenario and hypervisor tools
-
-The lesson gives a host with 100 gigabytes (GB) of memory and 100 processor cores. The application uses 4 GB and four central processing unit (CPU) cores. In this simplified allocation, 96 GB and 96 cores remain available. These numbers illustrate spare capacity. Actual processor activity would require measurement.
-
-Installing a hypervisor turns a physical server into a pool of logical virtual machines. The division is **logical, not a physical break of the server**. Examples named in the source include VMware and Oracle VirtualBox.
-
-```text
-Physical server
-├── Hypervisor
-│   ├── Virtual machine 1 → guest operating system + application
-│   └── Virtual machine 2 → guest operating system + application
-└── Other logical virtual machines
-```
-
-On a cloud platform, the user requests a virtual machine through a console or API. The cloud provider chooses suitable physical capacity and instructs a hypervisor to create the VM. The provider then supplies access details such as an IP address. The customer manages the guest environment, but does not normally control which physical rack or server hosts it.
+| What does the team control? | The entire physical computer | Its own operating system and applications |
+| What if another team needs a separate machine? | The company must find or buy another server | The administrator can create a VM if the host has enough resources |
+| What can go wrong? | A small application may leave most of the server idle | Several VMs can stop together if their host fails |
 
 ## Glossary and common mistakes
 
-- **Host** means the physical machine providing resources. **Guest** means the system running inside the virtual environment.
-- **Isolation** allows separate operating systems and configurations. **Utilization** describes how much available capacity workloads actually use.
-- **Supplementary nuance.** Reserved memory and active memory use are different measurements. A guest assigned 8 GiB may currently use far less.
-- **Supplementary pitfall.** Separate guests can still lose service together if their common host fails. Check physical placement when reasoning about availability.
-
-## Source · Requesting a machine from a cloud provider
-
-The instructor compares wasted server capacity to a large property occupied by one family. Separate homes let more families use the land independently. On a server, the hypervisor creates logical boundaries while the hardware stays intact.
-
-1. A user in Hyderabad selects the Mumbai region in Amazon Web Services (AWS). A region identifies the geographic area where the provider will run the workload.
-2. The user requests an Elastic Compute Cloud (EC2) instance, the AWS term here for a rented virtual server. The request can come through the web console or a script.
-3. In the lesson's simplified model, the provider finds a host with capacity in that region. Its virtualization layer creates the requested guest.
-4. The user receives connection information such as an Internet Protocol (IP) address. The provider owns the physical machine. The customer pays for access to the provisioned resources.
-
-The engineering task becomes repeatable when several teams request similar machines. A script can submit those requests consistently. This lesson explains the request flow. The following lesson covers creation.
+- **Isolation** means teams can change their own operating systems separately. Two isolated VMs can still depend on the same physical server.
+- **Utilization** means how much of a resource a program actually uses. A team might reserve 8 GiB of memory and use only 3 GiB right now. The reserved amount tells you what the team has set aside.
+- **Supplementary troubleshooting.** If two services must survive a single hardware failure, check whether their VMs run on different physical servers.
 
 ## Quick revision
 
-Physical hardware supplies capacity. The hypervisor manages access. Each VM presents virtual hardware to its guest operating system. Applications run inside the guest. The main benefits are isolation and better use of existing resources.
+The host provides the hardware. The hypervisor shares it among VMs. Each VM runs its own operating system. Check both memory and processor needs before adding a VM.
 
-## Supplementary explanation · Independent practice
+## Practice and interview questions
 
-**Sample scenario** · Fictional exercise, not personal experience. Use a private worksheet with dummy data. Keep the original for comparison and discard the working copy to undo changes.
+**Sample scenario** — This is a practice exercise, not personal experience. Work on a copy of the example so you can start again.
 
 ### Exercise · Diagnose a placement failure
 
-1. Draw two columns for memory and processor cores. Start each at 100 and deduct four from each for the first guest. Assume fixed reservations and ignore host overhead.
-2. A second request needs 8 GB and 98 cores. Memory would leave 88 GB, but the processor request exceeds the remaining 96 cores by two. Reject the request and keep both balances at 96.
-3. Try 8 GB and eight cores instead. Both balances become 88. Undo that reservation and verify both return to 96. Check both columns before committing any change.
-4. If an instance already exists, inspect its state and region before diagnosing access. Keep credentials private. An address identifies the destination and the caller still needs permission to connect.
+Start with the lesson’s server after the first VM. It has 96 GB and 96 cores left. Use the same fixed limits as before. Try each request on paper.
 
-**Weak answer** — “A virtual machine is a smaller server.”
+| Step | Memory left | Cores left | Decision |
+|---|---:|---:|---|
+| Request 8 GB and 98 cores | 96 GB | 96 | Reject it. The request needs two more cores than the host has free |
+| Request 8 GB and 8 cores instead | 96 − 8 = 88 GB | 96 − 8 = 88 | Accept it. Both requirements fit |
+| Cancel the second reservation | 88 + 8 = 96 GB | 88 + 8 = 96 | Both numbers return to the starting values |
 
-**One-minute answer** — “One small application can leave most of a physical server unused. A hypervisor lets independent guests share the host. In the lesson, a workload needs four of a hundred cores and four of a hundred gigabytes. I would check both remaining resources before placing another guest. Sharing improves utilization, but a request can still exceed one resource. The revised request fits and leaves 88 cores and 88 GB in the exercise.”
+The first request failed, so the team reserved nothing. That is why the second calculation starts at 96. Ask the developer whether eight cores will meet the application’s needs before choosing the smaller size. If the application really needs 98 cores, look for a different host.
 
-### Active recall
+### What if the team cannot connect?
+
+1. Check the selected region. A VM in Mumbai may be missing from a list for another region.
+2. Look for the instance and check its state. If creation failed, read the error before trying again.
+3. If the VM is running, check the address, network access and sign-in permissions. Keep passwords and private keys out of support tickets.
+
+**Weak answer** — “A VM is a small server.”
+
+**Stronger answer** — “One application needs only four cores, so giving it a whole 100-core server leaves most of the processor capacity unused. A hypervisor lets several VMs share the machine. I’d check both memory and cores before adding another VM. The request for 98 cores fails because only 96 are free. If the team can use eight cores and 8 GB instead, the host has 88 cores and 88 GB left.”
+
+### Test yourself
 
 1. What does the guest see? Who supplies the real capacity?
 2. Why can a machine request fail despite spare memory?
@@ -114,8 +118,8 @@ Physical hardware supplies capacity. The hypervisor manages access. Each VM pres
 
 1. A guest sees virtual hardware. The physical host supplies resources through the hypervisor.
 2. The requested processor count can exceed available capacity.
-3. Check the provider's instance record in the requested region. A running guest shifts the investigation toward connection details and permissions.
+3. Look for the VM in the region you chose. If it is running, check the address and your permission to connect.
 
-## Final concept map
+## Concept map
 
-Underused hardware → virtualization through a hypervisor → isolated guests → independently configured application environments.
+One physical server → hypervisor shares hardware → each VM runs its own operating system → teams manage their applications separately.
