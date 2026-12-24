@@ -28,6 +28,75 @@ The result must:
 - Separate source material from supplementary explanation.
 - Use diagrams and tables only when they clarify the lesson.
 - Be detailed enough for independent study and revision.
+- Be written for **practical job use, interview recall, job switching, and independent thinking**.
+- Prepare the reader to answer follow-up questions, explain decisions, troubleshoot problems, and perform work without an AI assistant.
+
+## Interview and Job-Readiness Perspective
+
+Design notes for a person who must perform the work and answer questions in real time.
+
+The notes must teach:
+
+- **What to know:** the concept, command, tool, architecture, and terminology.
+- **Why it is used:** the business or operational problem it solves.
+- **How it works:** the internal flow and responsibilities.
+- **How to apply it:** a realistic implementation or troubleshooting workflow.
+- **How to explain it:** a short, accurate interview answer.
+- **How to defend it:** trade-offs, alternatives, risks, and consequences.
+- **How to recover:** what to check when it fails.
+
+For each important concept, include the following where applicable:
+
+- A plain-language explanation.
+- A technical explanation.
+- A real job scenario.
+- A step-by-step implementation or troubleshooting approach.
+- A short interview answer.
+- A longer answer with implementation and trade-off detail.
+- Common follow-up questions.
+- Strong and weak interview-answer examples.
+- What evidence or result proves it worked.
+
+### Interview Answer Rules
+
+Build answers that follow this structure:
+
+1. Start with the problem or purpose.
+2. Explain the concept in one sentence.
+3. Describe how it works.
+4. Use a realistic project or operational example.
+5. Mention a trade-off, failure case, or security concern.
+6. End with the measurable or observable result.
+
+Prefer a specific example over tool-name repetition.
+
+```text
+Weak: "We used Kubernetes and Jenkins."
+
+Strong: "We had manual deployments that differed between environments.
+I created a pipeline to build and test an image, then deploy it to Kubernetes.
+Readiness and health checks stopped broken releases, and we used logs and metrics
+to verify that the deployment was healthy."
+```
+
+Do not invent an employer, project, metric, certificate, or experience. Clearly label invented practice examples as `Sample scenario`, and state that they are not personal experience.
+
+### Practical Mastery
+
+For every significant tool or technology, include independent-work checks:
+
+- Required prerequisites.
+- A minimum hands-on exercise.
+- Commands or operations needed to complete the task.
+- What success looks like.
+- Expected and incorrect outputs.
+- How to inspect logs or status.
+- How to identify the failed component.
+- How to undo or roll back the change.
+- How to explain the result to a developer, manager, customer, or interviewer.
+- Security and access-control considerations.
+
+The reader must be able to explain and perform the work without relying on AI during an interview or on the job.
 
 Do not repeat every sentence from the source. Remove introductions, greetings, promotions, repetition, filler, and irrelevant personal stories.
 
@@ -134,13 +203,18 @@ Use these sections unless the source structure requires a more useful alternativ
 
 9. **Quick Revision**
    - Essential rules, formulas, workflows, commands, and differences
+   - One-line and one-minute interview answers
+   - Failure signals and first troubleshooting checks
 
 10. **Active Recall**
    - Fundamental, why-based, scenario-based, implementation, and interview questions
    - Answers in a separate subsection
+   - Follow-up questions that test the same concept
+   - Realistic job incidents where the concept must be selected or debugged
 
 11. **Concept Map**
    - Show how the lesson's major ideas connect
+   - Show the concept's place in a full project, pipeline, team workflow, or incident-response cycle
 
 Do not add generic introductions or repeat the same information across sections.
 
