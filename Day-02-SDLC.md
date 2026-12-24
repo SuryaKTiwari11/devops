@@ -39,6 +39,21 @@ The team records a task in **Jira**, a tool for tracking work. The developer rea
 
 A **DevOps engineer** helps developers and testers set up a **pipeline**, a series of automated steps. The pipeline builds the application, runs tests and reports the result. The team can try the package in **staging**, a place to practise a release before real customers use it. **Production** is the live system customers use.
 
+### What is the DevOps engineer responsible for?
+
+The DevOps engineer helps the team move a change from code to a running service safely and repeatably. They do not replace the product owner, architect, developer or tester. They work with those people and help remove delays between their stages.
+
+| Part of the SDLC | How the DevOps engineer helps |
+|---|---|
+| Planning and design | Clarifies environment, deployment, security and monitoring needs with the team |
+| Build and test | Creates and maintains automation that builds the application, runs agreed checks and reports failures |
+| Release and deployment | Makes deployments repeatable, prepares environments and helps the team recover if a release fails |
+| Running the service | Sets up monitoring and alerts, investigates operational problems with the team, and shares findings for future improvements |
+
+The product owner decides what customer problem to solve. Developers write the application code. Testers check whether it meets the requirements. The DevOps engineer makes the path between these activities more reliable and gives the team useful feedback. The exact division of work depends on the organization.
+
+**Interview answer:** “I help the team deliver and run software reliably. I automate builds, checks and deployments, work with developers and testers to fix pipeline failures, and use monitoring to find problems after release. I don’t own every SDLC stage by myself; I collaborate with the people responsible for the product, code and testing.”
+
 ## Where DevOps fits
 
 ~~~text

@@ -1,6 +1,6 @@
 # DevOps Zero to Hero Course Map
 
-Days 1–3 use plain English, step-by-step examples and interview questions. Day 3 is the fourth video because the third video covers prerequisites. The other 56 videos still need notes.
+Days 1–3 use plain English, step-by-step examples and interview questions. Day 2 also explains DevOps responsibilities across the SDLC. Day 3 is the fourth video because the third video covers prerequisites. The other 56 videos still need notes.
 
 ## Playlist order
 
