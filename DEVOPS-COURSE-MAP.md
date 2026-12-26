@@ -1,23 +1,23 @@
 # DevOps Zero to Hero Course Map
 
-Days 1–3 use plain English, step-by-step examples and interview questions. Day 2 also explains DevOps responsibilities across the SDLC. Day 3 is the fourth video because the third video covers prerequisites. The other 56 videos still need notes.
+Lesson notes are organized in `notes/devops/`; the Windows guide is in its `supplementary/` subfolder. Days 1–7 and the Windows guide are ready. Day 7 is playlist position 12; positions 9–11 are separate shell-scripting videos. The other 51 videos still need notes.
 
 ## Playlist order
 
 | Position | YouTube title | Video ID | Notes | Status |
 |---:|---|---|---|---|
-| 01 | Day-1 &#124; Fundamentals of DevOps &#124; Free DevOps Course &#124; 45 days &#124; #devopscourse #learning | Ou9j73aWgyE | [Day-01-DevOps.md](./Day-01-DevOps.md) | Notes complete |
-| 02 | Day-2 &#124; Improve SDLC with DevOps &#124; Free DevOps Course &#124; 45 days &#124; #devopscourse #learning | jRqBIpcgO4g | [Day-02-SDLC.md](./Day-02-SDLC.md) | Notes complete |
+| 01 | Day-1 &#124; Fundamentals of DevOps &#124; Free DevOps Course &#124; 45 days &#124; #devopscourse #learning | Ou9j73aWgyE | [Day-01-DevOps.md](./notes/devops/Day-01-DevOps.md) | Notes complete |
+| 02 | Day-2 &#124; Improve SDLC with DevOps &#124; Free DevOps Course &#124; 45 days &#124; #devopscourse #learning | jRqBIpcgO4g | [Day-02-SDLC.md](./notes/devops/Day-02-SDLC.md) | Notes complete |
 | 03 | Absolute Prerequisite for Learning DevOps | neG2MFVFji0 | Missing | Not yet covered |
-| 04 | Day-3 &#124; Virtual Machines Part-1 &#124; Free DevOps Course &#124; 45 days &#124; #devopscourse #learning #vm | lgUwYwBozow | [Day-03-Virtual-Machines.md](./Day-03-Virtual-Machines.md) | Notes complete |
-| 05 | Day-4 &#124; AWS & Azure - How to Create Virtual Machines &#124; Free DevOps Course &#124; 45 days &#124;#devops #aws | NJkMe9cdYEQ | Missing | Not yet covered |
-| 06 | HOW TO CONNECT TO EC2 INSTANCE FROM WINDOWS LAPTOP &#124; MOBAXTERM &#124; #aws #devops #abhishekveeramalla | MkIRh1mi8Ms | Missing | Not yet covered |
-| 07 | Day-5 &#124; AWS CLI Full Guide &#124; How to connect to EC2 Instance from UI & Terminal &#124; AWS CFT walk though | cN4pt5KQ9eA | Missing | Not yet covered |
-| 08 | Day-6 &#124; Linux & Shell Scripting &#124; Complete Shell Scripting Playlist&#124; #aws #azure &#124; #devops | 9jw9F6mcQDo | Missing | Not yet covered |
+| 04 | Day-3 &#124; Virtual Machines Part-1 &#124; Free DevOps Course &#124; 45 days &#124; #devopscourse #learning #vm | lgUwYwBozow | [Day-03-Virtual-Machines.md](./notes/devops/Day-03-Virtual-Machines.md) | Notes complete |
+| 05 | Day-4 &#124; AWS & Azure - How to Create Virtual Machines &#124; Free DevOps Course &#124; 45 days &#124;#devops #aws | NJkMe9cdYEQ | [Day-04-AWS-Azure-Virtual-Machines.md](./notes/devops/Day-04-AWS-Azure-Virtual-Machines.md) | Notes complete |
+| 06 | HOW TO CONNECT TO EC2 INSTANCE FROM WINDOWS LAPTOP &#124; MOBAXTERM &#124; #aws #devops #abhishekveeramalla | MkIRh1mi8Ms | [Supplement-06-Windows-MobaXterm.md](./notes/devops/supplementary/Supplement-06-Windows-MobaXterm.md) | Notes complete |
+| 07 | Day-5 &#124; AWS CLI Full Guide &#124; How to connect to EC2 Instance from UI & Terminal &#124; AWS CFT walk though | cN4pt5KQ9eA | [Day-05-EC2-and-AWS-CLI.md](./notes/devops/Day-05-EC2-and-AWS-CLI.md) | Notes complete |
+| 08 | Day-6 &#124; Linux & Shell Scripting &#124; Complete Shell Scripting Playlist&#124; #aws #azure &#124; #devops | 9jw9F6mcQDo | [Day-06-Linux-and-Shell-Scripting.md](./notes/devops/Day-06-Linux-and-Shell-Scripting.md) | Notes complete |
 | 09 | Shell Scripting for DevOps&#124;Shell Scripting Zero 2 Hero&#124;Shell Scripting Interview Questions&#124; #devops | zsajhz2_50g | Missing | Not yet covered |
 | 10 | Shell Scripting for DevOps &#124; Zero 2 Hero Part-2 &#124; Shell Scripting Interview Q&A &#124; #devops | CyQtk9f646Q | Missing | Not yet covered |
 | 11 | Shell Scripting & Linux Interview Questions for DevOps Engineers &#124; Bash Zero to Hero &#124; #devops | 0jgqMKuADX0 | Missing | Not yet covered |
-| 12 | Day-7 &#124;  Live AWS Project using SHELL SCRIPTING for DevOps &#124; AWS DevOps project&#124; #devops #aws #2023 | gx5E47R9fGk | Missing | Not yet covered |
+| 12 | Day-7 &#124;  Live AWS Project using SHELL SCRIPTING for DevOps &#124; AWS DevOps project&#124; #devops #aws #2023 | gx5E47R9fGk | [Day-07-AWS-Resource-Tracking-with-Bash.md](./notes/devops/Day-07-AWS-Resource-Tracking-with-Bash.md) · [script](./scripts/aws_resource_tracker.sh) | Notes complete |
 | 13 | Day-8 &#124; DevOps Zero to Hero &#124; Shell Scripting Project Used In Real Time &#124; GitHub API Integration | OuyNM5-r8P8 | Missing | Not yet covered |
 | 14 | Networking Concepts are Easy &#124; Networking Explained in a simple way | PhTn8RkF0F4 | Missing | Not yet covered |
 | 15 | Day-9 &#124; Git and GitHub &#124; What is GIT ? &#124; What is Version Control ? &#124; #devops #2023 #github #gitlab | fIMySI_gZJU | Missing | Not yet covered |
@@ -68,18 +68,16 @@ Days 1–3 use plain English, step-by-step examples and interview questions. Day
 
 ## Supplementary viewing
 
-Position 3 covers prerequisites before Day 3. Position 6 covers Windows access after machine creation. Position 55 covers networking. Position 59 extends Kubernetes coverage.
+Position 3 covers prerequisites before Day 3. Position 6 has a [Windows connection guide](./notes/devops/supplementary/Supplement-06-Windows-MobaXterm.md). Position 55 covers networking. Position 59 extends Kubernetes coverage.
 
 
 ## Recommended next notes
 
-1. Create `Day-04-AWS-Azure-Virtual-Machines.md`.
-2. Create `Day-05-EC2-and-AWS-CLI.md`.
-3. Create the Linux and shell scripting cluster before AWS projects.
-4. Create Git and GitHub notes before Jenkins and GitHub Actions.
-5. Create Docker notes before Kubernetes.
-6. Create Kubernetes notes in a numbered sequence matching the playlist.
-7. Add a monitoring section after the Kubernetes and application lessons.
+1. Continue with shell scripting at playlist position 9.
+2. Create Git and GitHub notes before Jenkins and GitHub Actions.
+3. Create Docker notes before Kubernetes.
+4. Create Kubernetes notes in a numbered sequence matching the playlist.
+5. Add a monitoring section after the Kubernetes and application lessons.
 
 ## Study order
 
